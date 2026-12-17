@@ -30,10 +30,10 @@
 
 <section aria-labelledby="ueberschrift-produkt">
 <h2 id="ueberschrift-produkt">Produkt, Handbuch und App Store</h2>
-<p>Aktuelle Version: <strong>1.19.1</strong> (Build 46). Produktseite, Handbuch und Download im Mac App Store:</p>
+<p>Aktuelle Version: <strong>1.23.0</strong> (Build 54). Produktseite, Handbuch und Download im Mac App Store:</p>
 <ul class="gb-link-list">
 <li><a href="https://www.feichtiq.com/cveagent/">Produktseite CVE Agent</a><span class="gb-link-note">Überblick, Funktionen und Quellen.</span></li>
-<li><a href="https://www.feichtiq.com/dl/CVE-Agent-Handbuch-1.19.1.pdf">Handbuch (Deutsch, PDF)</a><span class="gb-link-note">Bedienungsanleitung für Version 1.19.1. Kurzlink zur Hilfe: <a href="https://www.feichtiq.com/cveagent/help">feichtiq.com/cveagent/help</a>. Englisch: <a lang="en" hreflang="en" href="https://www.feichtiq.com/dl/CVE-Agent-User-Manual-1.19.1.pdf">User Manual</a>.</span></li>
+<li><a href="https://www.feichtiq.com/dl/CVE-Agent-Handbuch-1.23.0.pdf">Handbuch (Deutsch, PDF)</a><span class="gb-link-note">Bedienungsanleitung für Version 1.23.0. Kurzlink zur Hilfe: <a href="https://www.feichtiq.com/cveagent/help">feichtiq.com/cveagent/help</a>. Englisch: <a lang="en" hreflang="en" href="https://www.feichtiq.com/dl/CVE-Agent-User-Manual-1.23.0.pdf">User Manual</a>.</span></li>
 <li><a href="https://apps.apple.com/at/app/cve-agent/id6811044823?mt=12">CVE Agent im Mac App Store</a><span class="gb-link-note">Download und Updates.</span></li>
 </ul>
 <p>Datenquellen: NVD, CISA KEV, FIRST EPSS, CVE List V5, CERT-Bund (BSI), ENISA EUVD, CERT.at, CSAF-Advisories von Herstellern sowie Metasploit- und Nuclei-Kennzeichen; je Zeile zusätzlich die CISA-SSVC-Bewertung. Jede Quelle lässt sich unter „Einstellungen › Quellen“ einzeln abschalten.</p>
@@ -76,21 +76,50 @@
 
 <section aria-labelledby="ueberschrift-verfuegbarkeit">
 <h2 id="ueberschrift-verfuegbarkeit">Verfügbarkeit</h2>
-<p>CVE Agent benötigt macOS 13 Ventura oder neuer und ist im <a href="https://apps.apple.com/at/app/cve-agent/id6811044823?mt=12">Mac App Store</a> erhältlich. Diese Supportseite stellt selbst keine App und keinen Installer bereit.</p>
+<p>CVE Agent benötigt macOS 15 Sequoia oder neuer und ist im <a href="https://apps.apple.com/at/app/cve-agent/id6811044823?mt=12">Mac App Store</a> erhältlich. Diese Supportseite stellt selbst keine App und keinen Installer bereit.</p>
 </section>
 
 <section aria-labelledby="ueberschrift-bekannt">
 <h2 id="ueberschrift-bekannt">Behobene Probleme der Hintergrundprüfung</h2>
-<p><strong>Stand:</strong> 2. Oktober 2026. Mit Version 1.17.2 sind alle bekannten Probleme der stündlichen Hintergrundprüfung behoben. Bitte aktualisieren Sie über den Mac App Store.</p>
+<p><strong>Stand:</strong> 17. Dezember 2026. Mit Version 1.22.1 sind alle bekannten Probleme der stündlichen Hintergrundprüfung behoben. Bitte aktualisieren Sie über den Mac App Store.</p>
 <ul>
 <li><strong>Dienst startete nach früherer TestFlight-Version nicht (1.15.2–1.16.2, behoben in 1.17.0):</strong> macOS hatte die Startbeschränkung des Dienstes aus der ersten Registrierung übernommen. Seit 1.17.0 wird der Dienst unter einer neuen Kennung registriert, seit 1.17.1 getrennt je Vertriebsweg (App Store, TestFlight, Direktinstallation); er repariert seine Registrierung bei Bedarf selbst. Installationen ausschließlich aus dem App Store waren nie betroffen.</li>
+<li><strong>Dienst startete nach TestFlight-Version 1.22.0 nicht (1.22.0, behoben in 1.22.1):</strong> Die App-Store-Version wurde von macOS abgelehnt, wenn vorher die TestFlight-Version installiert war. Seit 1.22.1 bestimmt die App den Vertriebsweg aus dem App-Store-Beleg und registriert den Dienst unter <code>at.feichtinger.cveagent.monitor.store</code>; die alte Registrierung wird abgemeldet. Lehnt macOS den Dienst trotzdem ab, zeigt die App das an und prüft selbst, solange sie läuft.</li>
 <li><strong>Nach dem Ruhezustand bis zu eine Stunde keine Prüfung (bis 1.17.1, behoben in 1.17.2):</strong> Ein im Ruhezustand fälliger Lauf wurde übersprungen, und das Menü meldete fälschlich „Hintergrunddienst startet nicht“. Seit 1.17.2 holt macOS den Lauf direkt nach dem Aufwachen nach, und die App prüft selbst, falls der Dienst nicht läuft.</li>
 </ul>
-<p>Diagnose im Terminal: <code>launchctl print gui/$(id -u)/at.feichtinger.cveagent.monitor | grep -E "state =|runs =|last exit"</code> – ein gesunder Dienst zeigt <code>last exit code = 0</code>. Startet er auf einem Mac mit früheren TestFlight-Versionen weiterhin nicht, hilft einmalig <code>sudo sfltool resetbtm</code> und ein Neustart. Verlauf: <a href="https://github.com/feichti01/cveagent-support/issues/1">Meldung #1</a>.</p>
+<p>Diagnose im Terminal: <code>launchctl print gui/$(id -u)/at.feichtinger.cveagent.monitor.store | grep -E "state =|runs =|last exit"</code> – ein gesunder Dienst zeigt <code>last exit code = 0</code>. Startet er auf einem Mac mit früheren TestFlight-Versionen weiterhin nicht, hilft einmalig <code>sudo sfltool resetbtm</code> und ein Neustart. Verlauf: <a href="https://github.com/feichti01/cveagent-support/issues/1">Meldung #1</a>.</p>
 </section>
 
 <section aria-labelledby="ueberschrift-versionen">
 <h2 id="ueberschrift-versionen">Versionshinweise</h2>
+<h3>1.23.0 (Build 54) – Dezember 2026</h3>
+<ul>
+<li><strong>Suche im ganzen Katalog:</strong> Ab 3 Zeichen oder mit einer CVE-ID findet die Suche alle lokal gespeicherten CVEs der letzten 30 Tage (relevante 90 Tage), auch außerhalb des gewählten Zeitraums. Sie erscheinen als kompakte Zeilen unter „Weitere Treffer im Katalog“ mit Datum, CVSS, KEV, Herstellern und CNA.</li>
+<li><strong>Längere Zeiträume:</strong> „Relevante CVEs“ zusätzlich über 14, 30 oder 90 Tage; im Bereich „Alle“ bleibt es bei höchstens 7 Tagen.</li>
+<li><strong>Größerer Bericht:</strong> bis zu 10.000 Einträge (Hintergrunddienst 5.000); relevante CVEs werden an Tagen mit vielen Änderungen nicht mehr ausgeblendet, die Watchlist hat bei der Auswahl Vorrang.</li>
+<li><strong>Bessere Herstellerzuordnung:</strong> über CNA, Produktfamilien und die täglichen Änderungen der CVE List V5. Unsichere Treffer stehen als „(schwach, CNA)“ oder „(schwach, Text)“ im Portfolio-Bezug und machen eine CVE nicht relevant.</li>
+<li><strong>E-Mail-Entwurf:</strong> „E-Mail“ neben „Kopieren“ öffnet die CVE als Entwurf im Standard-Mailprogramm; die App selbst versendet nichts.</li>
+<li><strong>Eigener NVD-API-Schlüssel (optional):</strong> unter Einstellungen › Quellen; beschleunigt die Ersteinrichtung deutlich. Der Schlüssel liegt nur im Schlüsselbund dieses Macs.</li>
+</ul>
+<h3>1.22.1 (Build 53) – Dezember 2026</h3>
+<ul>
+<li><strong>Hintergrundprüfung:</strong> startet wieder zuverlässig, auch auf Macs, auf denen vorher eine TestFlight-Version installiert war (Dienst jetzt unter <code>at.feichtinger.cveagent.monitor.store</code>). Lehnt macOS den Dienst ab, zeigt die App das deutlich an und prüft selbst, solange sie läuft.</li>
+</ul>
+<h3>1.22.0 (Build 52) – Dezember 2026</h3>
+<ul>
+<li><strong>Aktuelles macOS-Design:</strong> Menüleiste und Systemsteuerelemente ab macOS 26.</li>
+<li><strong>Bericht:</strong> Der Filter „Änderung“ überlagert die gewählten Hersteller nicht mehr.</li>
+</ul>
+<h3>1.21.0 (Build 48) – November 2026</h3>
+<ul>
+<li><strong>„Kritisch“ schließt den Schwellwert ein:</strong> Beim Standard 9,0 zählen auch CVEs mit CVSS 9,0 – in Meldungen, im Filter und in der Menüleiste.</li>
+<li><strong>Schwellwert</strong> von 0,1 bis 10,0 einstellbar; erfordert macOS 15 oder neuer.</li>
+</ul>
+<h3>1.20.0 (Build 47) – November 2026</h3>
+<ul>
+<li><strong>Deutlich schneller:</strong> Eine Prüfung mit vollem Datenbestand dauert Sekunden statt Minuten.</li>
+<li><strong>Vollständige Ersteinrichtung:</strong> Bei Ratenlimits von NVD wartet die App, statt die Quelle als nicht erreichbar zu melden; weniger Speicherbedarf; der Quellenstatus sagt, solange die Einrichtung läuft.</li>
+</ul>
 <h3>1.19.1 (Build 46) – Oktober 2026</h3>
 <ul>
 <li><strong>Vollständig an Patchdays:</strong> Bei sehr vielen NVD-Änderungen zeigt der Bericht neu veröffentlichte und bekannt ausgenutzte CVEs jetzt vollständig; gekürzt werden zuerst bloße Änderungen alter Einträge, und der Bericht nennt, was ausgelassen wurde.</li>
