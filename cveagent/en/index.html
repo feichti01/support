@@ -30,10 +30,10 @@
 
 <section aria-labelledby="heading-product">
 <h2 id="heading-product">Product, manual and App Store</h2>
-<p>Current version: <strong>1.19.1</strong> (build 46). Product page, manual and download on the Mac App Store:</p>
+<p>Current version: <strong>1.23.0</strong> (build 54). Product page, manual and download on the Mac App Store:</p>
 <ul class="gb-link-list">
 <li><a href="https://www.feichtiq.com/cveagent/">CVE Agent product page</a><span class="gb-link-note">Overview, features and sources.</span></li>
-<li><a href="https://www.feichtiq.com/dl/CVE-Agent-User-Manual-1.19.1.pdf">User Manual (English, PDF)</a><span class="gb-link-note">Manual for version 1.19.1. Short link to the help section: <a href="https://www.feichtiq.com/cveagent/help">feichtiq.com/cveagent/help</a>. German: <a lang="de" hreflang="de" href="https://www.feichtiq.com/dl/CVE-Agent-Handbuch-1.19.1.pdf">Handbuch</a>.</span></li>
+<li><a href="https://www.feichtiq.com/dl/CVE-Agent-User-Manual-1.23.0.pdf">User Manual (English, PDF)</a><span class="gb-link-note">Manual for version 1.23.0. Short link to the help section: <a href="https://www.feichtiq.com/cveagent/help">feichtiq.com/cveagent/help</a>. German: <a lang="de" hreflang="de" href="https://www.feichtiq.com/dl/CVE-Agent-Handbuch-1.19.1.pdf">Handbuch</a>.</span></li>
 <li><a href="https://apps.apple.com/at/app/cve-agent/id6811044823?mt=12">CVE Agent on the Mac App Store</a><span class="gb-link-note">Download and updates.</span></li>
 </ul>
 <p>Data sources: NVD, CISA KEV, FIRST EPSS, CVE List V5, CERT-Bund (BSI), ENISA EUVD, CERT.at, vendor CSAF advisories, and Metasploit and Nuclei indicators; the CISA SSVC assessment is shown per row. Each source can be switched off individually under Settings › Sources.</p>
@@ -75,21 +75,50 @@
 
 <section aria-labelledby="heading-availability">
 <h2 id="heading-availability">Availability</h2>
-<p>CVE Agent requires macOS 13 Ventura or later and is available on the <a href="https://apps.apple.com/at/app/cve-agent/id6811044823?mt=12">Mac App Store</a>. This support site does not distribute the app or an installer.</p>
+<p>CVE Agent requires macOS 15 Sequoia or later and is available on the <a href="https://apps.apple.com/at/app/cve-agent/id6811044823?mt=12">Mac App Store</a>. This support site does not distribute the app or an installer.</p>
 </section>
 
 <section aria-labelledby="heading-known-issue">
 <h2 id="heading-known-issue">Resolved background check issues</h2>
-<p><strong>As of:</strong> October 2, 2026. Version 1.17.2 resolves all known issues of the hourly background check. Please update via the Mac App Store.</p>
+<p><strong>As of:</strong> December 17, 2026. Version 1.22.1 resolves all known issues of the hourly background check. Please update via the Mac App Store.</p>
 <ul>
 <li><strong>Service did not start after an earlier TestFlight build (1.15.2–1.16.2, fixed in 1.17.0):</strong> macOS had kept the service’s launch constraint from its first registration. Since 1.17.0 the service is registered under a new identifier, since 1.17.1 separately per distribution channel (App Store, TestFlight, direct install), and it repairs its registration itself when needed. Installations made only from the App Store were never affected.</li>
+<li><strong>Service did not start after TestFlight build 1.22.0 (1.22.0, fixed in 1.22.1):</strong> macOS rejected the App Store version if the TestFlight build had been installed before. Since 1.22.1 the app determines the distribution channel from the App Store receipt and registers the service as <code>at.feichtinger.cveagent.monitor.store</code>; the old registration is removed. If macOS still rejects the service, the app says so and checks by itself while it is running.</li>
 <li><strong>No check for up to an hour after sleep (up to 1.17.1, fixed in 1.17.2):</strong> A run that fell due during sleep was skipped, and the menu wrongly reported “background service not starting”. Since 1.17.2 macOS catches up on the run right after wake, and the app checks itself if the service does not run.</li>
 </ul>
-<p>Diagnosis in Terminal: <code>launchctl print gui/$(id -u)/at.feichtinger.cveagent.monitor | grep -E "state =|runs =|last exit"</code> – a healthy service shows <code>last exit code = 0</code>. If it still does not start on a Mac with earlier TestFlight builds, run <code>sudo sfltool resetbtm</code> once and restart. History: <a href="https://github.com/feichti01/cveagent-support/issues/1">report #1</a>.</p>
+<p>Diagnosis in Terminal: <code>launchctl print gui/$(id -u)/at.feichtinger.cveagent.monitor.store | grep -E "state =|runs =|last exit"</code> – a healthy service shows <code>last exit code = 0</code>. If it still does not start on a Mac with earlier TestFlight builds, run <code>sudo sfltool resetbtm</code> once and restart. History: <a href="https://github.com/feichti01/cveagent-support/issues/1">report #1</a>.</p>
 </section>
 
 <section aria-labelledby="heading-releases">
 <h2 id="heading-releases">Release notes</h2>
+<h3>1.23.0 (build 54) – December 2026</h3>
+<ul>
+<li><strong>Search across the catalog:</strong> from 3 characters or with a CVE ID, search finds every locally stored CVE of the last 30 days (relevant ones 90 days), even outside the selected time range. They appear as compact rows under “More matches in the catalog” with date, CVSS, KEV, vendors and CNA.</li>
+<li><strong>Longer time ranges:</strong> “Relevant CVEs” can also span 14, 30 or 90 days; “All” stays at up to 7 days.</li>
+<li><strong>Larger report:</strong> up to 10,000 entries (background service 5,000); relevant CVEs are no longer hidden on days with many changes, and the watchlist comes first in the selection.</li>
+<li><strong>Better vendor attribution:</strong> via CNA, product families and the daily changes of CVE List V5. Uncertain matches appear as “(weak, CNA)” or “(weak, text)” in the portfolio line and never make a CVE relevant.</li>
+<li><strong>Mail draft:</strong> “Email” next to “Copy” opens the CVE as a draft in the default mail app; the app itself sends nothing.</li>
+<li><strong>Own NVD API key (optional):</strong> under Settings › Sources; makes the initial setup much faster. The key stays in this Mac’s Keychain.</li>
+</ul>
+<h3>1.22.1 (build 53) – December 2026</h3>
+<ul>
+<li><strong>Background check:</strong> starts reliably again, also on Macs that previously had a TestFlight build (service now <code>at.feichtinger.cveagent.monitor.store</code>). If macOS rejects the service, the app says so clearly and checks by itself while it is running.</li>
+</ul>
+<h3>1.22.0 (build 52) – December 2026</h3>
+<ul>
+<li><strong>Current macOS design:</strong> menu bar and system controls on macOS 26 and later.</li>
+<li><strong>Report:</strong> the “Change” filter no longer overrides the selected vendors.</li>
+</ul>
+<h3>1.21.0 (build 48) – November 2026</h3>
+<ul>
+<li><strong>“Critical” includes the threshold:</strong> with the default 9.0, CVEs with CVSS 9.0 count too – in notifications, the filter and the menu bar.</li>
+<li><strong>Threshold</strong> adjustable from 0.1 to 10.0; requires macOS 15 or later.</li>
+</ul>
+<h3>1.20.0 (build 47) – November 2026</h3>
+<ul>
+<li><strong>Much faster:</strong> a check with the full data set takes seconds instead of minutes.</li>
+<li><strong>Complete initial setup:</strong> on NVD rate limits the app waits instead of reporting the source unreachable; less memory; the source status says while setup is still running.</li>
+</ul>
 <h3>1.19.1 (build 46) – October 2026</h3>
 <ul>
 <li><strong>Complete on patch days:</strong> with very many NVD changes, the report now shows newly published and known exploited CVEs in full; mere updates to old entries are trimmed first, and the report states what was left out.</li>
